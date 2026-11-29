@@ -743,6 +743,23 @@ function slideHTML(folio){
     pollBodyReplace += `</div>`;
   }
 
+  // v13.24 — Instagram reels get their own full-screen layout: the video
+  // fills the slide; wing, title, caption and source float over the bottom
+  // (pointer-events:none so taps go to the video, except the "open" link).
+  if(folio.igId){
+    return `<section class="slide ig-slide${gold}" data-slug="${folio.slug}" data-type="${folio.type}" data-fac="${folio.f}" data-pages="1">
+      <div class="ig-stage">${fig}
+        <div class="ig-cap">
+          <div class="ig-wing">${esc(facName(folio.f))}</div>
+          <h2>${esc(L(folio,"title"))}</h2>
+          <div class="ig-sub">${L(folio,"body")||""}</div>
+          <div class="ig-src">${esc(L(folio,"src")||"")} · <a class="ig-open" href="https://www.instagram.com/reel/${esc(folio.igId)}/" target="_blank" rel="noopener" onclick="event.stopPropagation()">open ↗</a></div>
+        </div>
+      </div>
+      ${railHTML(folio.slug, folio)}
+    </section>`;
+  }
+
   const density = classifyDensity(folio);
   // v13.15 — Overflow fix: with the bigger fonts from v13.12, medium-tier folios
   // (Cialdini on Reciprocity, Centesimus Annus · The Free Economy, Hayek Knowledge
@@ -1040,44 +1057,38 @@ function pauseSlideVideos(slide){
   });
 }
 
-// ============== INSTAGRAM REELS (v13.23) ==============
-// The embed page (instagram.com/reel/<id>/embed/) is a white card:
-//   [header: avatar + @handle ~54px] [video 9:16] [footer: likes/comments]
-// We size a clipping box that shows header + video only, and cut the footer,
-// so the reel reads like a Short. IG refuses to lay out below ~326px wide, so
-// on short screens we render at 326 and CSS-scale the whole iframe down
-// (taps still map correctly through transforms).
-const IG_HEAD = 54;     // px — IG embed header height (tune here if it shows a sliver)
-const IG_MINW = 326;    // px — IG's minimum embed width
-const IG_MAXW = 400;    // px — don't let it get huge on desktop
+// ============== INSTAGRAM REELS (v13.24) ==============
+// Measured on a real iPhone (v13.23 screenshots): IG's embed card is
+//   [header 54px] [media box, 4:5 of the card width] [footer: likes/comments]
+// and a 9:16 reel sits pillarboxed (black bars) in the middle of that 4:5 box.
+// So we crop to JUST the 9:16 video: render the iframe wide enough that the
+// video is as tall as the screen, then shift it up past the header and left
+// past the black bar. Header, bars, likes and comments all fall outside the
+// clipping box → it reads like a full-screen Short.
+const IG_HEAD  = 54;          // px — IG header (avatar + handle + View profile)
+const IG_MEDIA = 1.25;        // media box height / card width (4:5)
+const IG_VID   = 9 / 16;      // reel aspect inside the media box
+const IG_MAXR  = 540;         // IG card stops growing past ~540px; scale beyond
 function igSize(el){
   const f = el.querySelector("iframe");
-  const page = el.closest(".page") || el.parentElement;
-  const padW = page ? page.clientWidth - 8 : window.innerWidth - 44;
-  const maxW = Math.min(padW, IG_MAXW);
-  // Free vertical space = slide height − what sits above the box (top bar,
-  // wing label, title) − room for the one-line caption + source below.
   const slide = el.closest(".slide");
-  let availH = window.innerHeight * 0.74;
-  if(slide){
-    const above = el.getBoundingClientRect().top - slide.getBoundingClientRect().top;
-    if(above > 0 && above < slide.clientHeight) availH = slide.clientHeight - above - 112;
-  }
-  availH = Math.max(300, availH);
-  // Solve for display width W so that (header + 9:16 video) fits availH.
-  let W = (availH - IG_HEAD) * 9 / 16;
-  if(W < IG_MINW) W = availH / (IG_HEAD / IG_MINW + 16 / 9);
-  W = Math.floor(Math.min(W, maxW));
-  const R = Math.max(W, IG_MINW);          // render width inside the iframe
-  const s = W / R;                         // scale factor (<=1)
-  const visH = Math.round((IG_HEAD + R * 16 / 9) * s);
-  el.style.width = W + "px";
-  el.style.height = visH + "px";
+  const availH = slide ? slide.clientHeight : window.innerHeight;
+  const availW = slide ? slide.clientWidth  : window.innerWidth;
+  let H = availH, W = H * IG_VID;
+  if(W > availW){ W = availW; H = W / IG_VID; }
+  // Render width R so the media box (R*1.25) is H tall; cap and CSS-scale.
+  let R = H / IG_MEDIA, sc = 1;
+  if(R > IG_MAXR){ sc = R / IG_MAXR; R = IG_MAXR; }
+  const vidW = R * IG_MEDIA * IG_VID;        // video width inside the iframe
+  const offX = (R - vidW) / 2;               // black bar on each side
+  const offY = IG_HEAD + 1;                  // +1 to eat the header's hairline
+  el.style.width  = Math.floor(vidW * sc) + "px";
+  el.style.height = Math.floor((R * IG_MEDIA - 2) * sc) + "px";
   if(f){
-    const fullH = +f.dataset.h || Math.round(IG_HEAD + R * 16 / 9 + 320);
-    f.style.width = R + "px";
+    const fullH = +f.dataset.h || Math.round(IG_HEAD + R * IG_MEDIA + 320);
+    f.style.width  = Math.round(R) + "px";
     f.style.height = fullH + "px";
-    f.style.transform = s < 1 ? `scale(${s})` : "";
+    f.style.transform = `translate(${-offX * sc}px, ${-offY * sc}px) scale(${sc})`;
   }
 }
 function igMount(el){
@@ -1105,6 +1116,7 @@ function igUnmount(slide){
     f.remove();
     if(box) box.classList.remove("ig-ready");
   });
+  slide.classList.remove("ig-playing");
 }
 // IG's embed page posts {type:"MEASURE", details:{height}} to its parent.
 // Use it so the iframe is exactly as tall as its content (no inner scroll).
@@ -1123,6 +1135,16 @@ window.addEventListener("message", e=>{
       igSize(f.parentElement);
     }
   });
+});
+// Taps inside the cross-origin iframe never reach us, but the window blurs
+// when the iframe takes focus — that's our "user started the reel" signal.
+window.addEventListener("blur", ()=>{
+  setTimeout(()=>{
+    const a = document.activeElement;
+    if(a && a.tagName === "IFRAME" && a.closest(".lite-ig")){
+      const sl = a.closest(".slide"); if(sl) sl.classList.add("ig-playing");
+    }
+  }, 0);
 });
 let _igRT = null;
 window.addEventListener("resize", ()=>{
