@@ -8971,5 +8971,116 @@ const IG_WAVE = [
 ];
 FOLIOS.push(...IG_WAVE);
 
+// ============ v13.25 — INSTAGRAM ELITE WAVE (EN) ============
+const IG_WAVE2 = [
+{"slug": "ig-the-night-watch-s-borrowed-dog", "type": "visio", "f": "I", "igId": "DXeiK0QjXMr", "igUser": "rijksmuseum", "title": "The Night Watch's Borrowed Dog", "body": "Rembrandt may have lifted the pose from an older drawing.", "src": "@rijksmuseum · Instagram"},
+{"slug": "ig-restoring-the-nurture-of-jupiter", "type": "visio", "f": "I", "igId": "DPJsGV-EwGp", "igUser": "royalcollectiontrust", "title": "Restoring The Nurture of Jupiter", "body": "Giulio Romano's colors, back from under grime.", "src": "@royalcollectiontrust · Instagram"},
+{"slug": "ig-the-hands-that-rebuilt-notre-dame", "type": "visio", "f": "I", "igId": "DDUzHc-K5Af", "igUser": "natgeo", "title": "The Hands That Rebuilt Notre-Dame", "body": "Artisans and architects after the fire.", "src": "@natgeo · Instagram"},
+{"slug": "ig-how-the-pantheon-was-built", "type": "visio", "f": "I", "igId": "DZHfrGoj7Xu", "igUser": "natgeouk", "title": "How the Pantheon Was Built", "body": "Volcanic ash, lime and Roman genius.", "src": "@natgeouk · Instagram"},
+{"slug": "ig-everyone-who-ever-lived", "type": "visio", "f": "H", "igId": "DSApJnejqQ_", "igUser": "cleoabram", "title": "Everyone Who Ever Lived", "body": "How many of us are alive right now?", "src": "@cleoabram · Instagram"},
+{"slug": "ig-the-german-tank-problem", "type": "visio", "f": "M", "igId": "DgMJMUXRgT1", "igUser": "mrgeemath", "title": "The German Tank Problem", "body": "Counting Nazi tanks from serial numbers.", "src": "@mrgeemath · Instagram"},
+{"slug": "ig-from-fortune-telling-to-compass", "type": "visio", "f": "H", "igId": "DQFYM9rApQi", "igUser": "natgeohistory", "title": "From Fortune-Telling to Compass", "body": "How China's magnets opened the seas.", "src": "@natgeohistory · Instagram"},
+{"slug": "ig-musicianship-vs-musicality", "type": "visio", "f": "P", "igId": "DfIRnG2ubw-", "igUser": "jacobcollier", "title": "Musicianship vs Musicality", "body": "Skill in the hands vs music in the soul.", "src": "@jacobcollier · Instagram"},
+{"slug": "ig-inside-a-piano", "type": "visio", "f": "P", "igId": "DTq3fKEjoSd", "igUser": "jaredowenanimations", "title": "Inside a Piano", "body": "Key, hammer, string — all at once.", "src": "@jaredowenanimations · Instagram"},
+{"slug": "ig-the-box-that-shrank-the-world", "type": "visio", "f": "O", "igId": "DbargGitZyJ", "igUser": "fryrsquared", "title": "The Box That Shrank the World", "body": "What container shipping did to trade.", "src": "@fryrsquared · Instagram"},
+{"slug": "ig-the-average-human", "type": "visio", "f": "O", "igId": "DgDFB0gDcvV", "igUser": "kurzgesagt", "title": "The Average Human", "body": "Who that person is now, and in a century.", "src": "@kurzgesagt · Instagram"},
+{"slug": "ig-is-the-dollar-slipping", "type": "visio", "f": "O", "igId": "DVqQbm6giEA", "igUser": "theeconomist", "title": "Is the Dollar Slipping?", "body": "And what could possibly replace it.", "src": "@theeconomist · Instagram"},
+{"slug": "ig-you-can-hear-a-smile", "type": "visio", "f": "C", "igId": "Df2UGjjuF3-", "igUser": "seandreww", "title": "You Can Hear a Smile", "body": "The voice gives it away.", "src": "@seandreww · Instagram"},
+{"slug": "ig-from-sand-to-computer", "type": "visio", "f": "C", "igId": "Dev8BHVBea_", "igUser": "charles.zhengg", "title": "From Sand to Computer", "body": "Transistor, gate, memory, machine.", "src": "@charles.zhengg · Instagram"},
+{"slug": "ig-digging-under-the-sea", "type": "visio", "f": "C", "igId": "DBjldXmxdNz", "igUser": "cleoabram", "title": "Digging Under the Sea", "body": "How the Channel Tunnel stayed dry.", "src": "@cleoabram · Instagram"},
+{"slug": "ig-asml-s-tin-droplets", "type": "visio", "f": "C", "igId": "DbLYrrRuHDv", "igUser": "kallaway", "title": "ASML's Tin Droplets", "body": "Lasers, plasma, and the smallest chips.", "src": "@kallaway · Instagram"},
+{"slug": "ig-how-gps-really-works", "type": "visio", "f": "C", "igId": "DN0fSSjWqxM", "igUser": "tiffintech", "title": "How GPS Really Works", "body": "Satellites send time, not maps.", "src": "@tiffintech · Instagram"},
+{"slug": "ig-upgrading-the-lhc", "type": "visio", "f": "C", "igId": "DaBdmtsSZy2", "igUser": "cleoabram", "title": "Upgrading the LHC", "body": "More collisions, rarer discoveries.", "src": "@cleoabram · Instagram"},
+{"slug": "ig-touring-the-space-station", "type": "visio", "f": "C", "igId": "DSXyuh8AYKa", "igUser": "nasa", "title": "Touring the Space Station", "body": "Module by module.", "src": "@nasa · Instagram"},
+{"slug": "ig-the-flattest-mirrors-ever-made", "type": "visio", "f": "C", "igId": "Dd5k6mwToFt", "igUser": "brancheducation", "title": "The Flattest Mirrors Ever Made", "body": "Off by less than 0.2 nanometers.", "src": "@brancheducation · Instagram"},
+{"slug": "ig-how-bluetooth-works", "type": "visio", "f": "C", "igId": "DeccP5hhLac", "igUser": "charles.zhengg", "title": "How Bluetooth Works", "body": "Music out of thin air.", "src": "@charles.zhengg · Instagram"},
+{"slug": "ig-the-ships-that-lay-the-internet", "type": "visio", "f": "C", "igId": "De4FV9eDadU", "igUser": "businessinsider", "title": "The Ships That Lay the Internet", "body": "SubCom's cable crews at sea.", "src": "@businessinsider · Instagram"},
+{"slug": "ig-why-helicopters-don-t-spin", "type": "visio", "f": "C", "igId": "DL7qovoMhKR", "igUser": "jaredowenanimations", "title": "Why Helicopters Don't Spin", "body": "The tail rotor's quiet job.", "src": "@jaredowenanimations · Instagram"},
+{"slug": "ig-how-grid-fins-work", "type": "visio", "f": "C", "igId": "DB4O90wukwe", "igUser": "everydayastronaut", "title": "How Grid Fins Work", "body": "Steering a falling rocket.", "src": "@everydayastronaut · Instagram"},
+{"slug": "ig-armor-for-glass-fibers", "type": "visio", "f": "C", "igId": "DfAPK04DZMW", "igUser": "businessinsider", "title": "Armor for Glass Fibers", "body": "Steel and copper around the internet.", "src": "@businessinsider · Instagram"},
+{"slug": "ig-92-gpus-in-18-seconds", "type": "visio", "f": "C", "igId": "Devsx5WzrO1", "igUser": "brancheducation", "title": "92 GPUs in 18 Seconds", "body": "Precision motion on one wafer.", "src": "@brancheducation · Instagram"},
+{"slug": "ig-how-a-reactor-works", "type": "visio", "f": "C", "igId": "DaLn0-rCbSf", "igUser": "t.folse.nuclear", "title": "How a Reactor Works", "body": "A nuclear engineer on Chernobyl.", "src": "@t.folse.nuclear · Instagram"},
+{"slug": "ig-euv-step-by-step", "type": "visio", "f": "C", "igId": "DWOlwl8k_pF", "igUser": "brancheducation", "title": "EUV, Step by Step", "body": "Vacuum, light, mirrors, chips.", "src": "@brancheducation · Instagram"},
+{"slug": "ig-building-webb", "type": "visio", "f": "C", "igId": "DMxsowrRPxv", "igUser": "nasawebb", "title": "Building Webb", "body": "An engineer on the most delicate job.", "src": "@nasawebb · Instagram"},
+{"slug": "ig-the-180-ramp-car", "type": "visio", "f": "C", "igId": "De26qVYoV2a", "igUser": "engineezy_", "title": "The 180° Ramp Car", "body": "A cam and some fishing line.", "src": "@engineezy_ · Instagram"},
+{"slug": "ig-light-in-a-glass-thread", "type": "visio", "f": "C", "igId": "DXPtvasCixc", "igUser": "learniintune", "title": "Light in a Glass Thread", "body": "Total internal reflection carries the internet.", "src": "@learniintune · Instagram"},
+{"slug": "ig-the-imo-problem-ai-couldn-t-solve", "type": "visio", "f": "M", "igId": "DdcBG_2xepl", "igUser": "3blue1brown", "title": "The IMO Problem AI Couldn't Solve", "body": "3Blue1Brown takes a look.", "src": "@3blue1brown · Instagram"},
+{"slug": "ig-the-phone-number-puzzle", "type": "visio", "f": "M", "igId": "Ddtk_sOR3zU", "igUser": "3blue1brown", "title": "The Phone Number Puzzle", "body": "A 3Blue1Brown brain-teaser.", "src": "@3blue1brown · Instagram"},
+{"slug": "ig-circles-that-draw-straight-lines", "type": "visio", "f": "M", "igId": "Demu10aoNX7", "igUser": "engineezy_", "title": "Circles That Draw Straight Lines", "body": "The Tusi couple, in gears.", "src": "@engineezy_ · Instagram"},
+{"slug": "ig-gyroscopes-on-the-iss", "type": "visio", "f": "C", "igId": "DXepVAIRWBh", "igUser": "europeanspaceagency", "title": "Gyroscopes on the ISS", "body": "Spin that holds a station steady.", "src": "@europeanspaceagency · Instagram"},
+{"slug": "ig-hearing-a-function", "type": "visio", "f": "M", "igId": "DZMF4ljOjWw", "igUser": "eulerism_", "title": "Hearing a Function", "body": "Curves turned into sound.", "src": "@eulerism_ · Instagram"},
+{"slug": "ig-catching-neutrinos", "type": "visio", "f": "C", "igId": "DXSHW_XDlRY", "igUser": "thephysicsgirl", "title": "Catching Neutrinos", "body": "Ghost particles from deep space.", "src": "@thephysicsgirl · Instagram"},
+{"slug": "ig-half-ring-vortices", "type": "visio", "f": "C", "igId": "DU6UPPVGadu", "igUser": "thephysicsgirl", "title": "Half-Ring Vortices", "body": "A plate, some dye, and fluid magic.", "src": "@thephysicsgirl · Instagram"},
+{"slug": "ig-sticking-without-touching", "type": "visio", "f": "C", "igId": "De2EXyzCZ3J", "igUser": "stevemouldscience", "title": "Sticking Without Touching", "body": "Steve Mould on vibration adhesion.", "src": "@stevemouldscience · Instagram"},
+{"slug": "ig-garfield-s-proof", "type": "visio", "f": "M", "igId": "C7wH3_dNtCG", "igUser": "mathvisualproofs", "title": "Garfield's Proof", "body": "A president proves Pythagoras.", "src": "@mathvisualproofs · Instagram"},
+{"slug": "ig-bernoulli-s-equation", "type": "visio", "f": "C", "igId": "DgKlimfuuSB", "igUser": "eulerism_", "title": "Bernoulli's Equation", "body": "Pressure, speed and height trade off.", "src": "@eulerism_ · Instagram"},
+{"slug": "ig-mystic-mountain", "type": "visio", "f": "C", "igId": "CnDGzVDhJlE", "igUser": "nasahubble", "title": "Mystic Mountain", "body": "Jets from a three-light-year pillar.", "src": "@nasahubble · Instagram"},
+{"slug": "ig-reboosting-the-iss", "type": "visio", "f": "C", "igId": "DMyS1YHxgl3", "igUser": "astro_ayers", "title": "Reboosting the ISS", "body": "Why the station keeps sinking.", "src": "@astro_ayers · Instagram"},
+{"slug": "ig-an-einstein-ring", "type": "visio", "f": "C", "igId": "CwVOtAeBLX5", "igUser": "nasahubble", "title": "An Einstein Ring", "body": "Gravity bends a galaxy into a circle.", "src": "@nasahubble · Instagram"},
+{"slug": "ig-the-universe-hums", "type": "visio", "f": "C", "igId": "Df-Oz80Tk1L", "igUser": "astro.alexandra", "title": "The Universe Hums", "body": "The gravitational-wave background.", "src": "@astro.alexandra · Instagram"},
+{"slug": "ig-the-hubble-deep-field", "type": "visio", "f": "C", "igId": "DZnhPo3omS6", "igUser": "drbecky_s", "title": "The Hubble Deep Field", "body": "100 hours staring at nothing — and finding everything.", "src": "@drbecky_s · Instagram"},
+{"slug": "ig-figs-without-wasps", "type": "visio", "f": "C", "igId": "DfcdCs9gauH", "igUser": "fryrsquared", "title": "Figs Without Wasps", "body": "Most of what you buy never needed them.", "src": "@fryrsquared · Instagram"},
+{"slug": "ig-a-cubic-millimeter-of-brain", "type": "visio", "f": "C", "igId": "C_0oyHTujRZ", "igUser": "cleoabram", "title": "A Cubic Millimeter of Brain", "body": "Mapped in unprecedented detail.", "src": "@cleoabram · Instagram"},
+{"slug": "ig-viruses-that-hunt-bacteria", "type": "visio", "f": "C", "igId": "DaF762rID7d", "igUser": "kurzgesagt", "title": "Viruses That Hunt Bacteria", "body": "Phages against antibiotic resistance.", "src": "@kurzgesagt · Instagram"}
+];
+FOLIOS.push(...IG_WAVE2);
+
+
+
+
+// ============ v13.25 — A LITTLE MORE TEXT on some short written folios ============
+// Appends one short paragraph (EN + PT) to a handful of the thinnest lectio/opus.
+const EXPAND = {
+  "m-first-principles":{
+    add:`<p>The test is simple: if you were starting today, with no history and no habits, would you build it this way? Whatever survives that question is a principle. Whatever doesn't was only a custom.</p>`,
+    add_pt:`<p>O teste é simples: se você começasse hoje, sem história e sem hábitos, construiria assim? O que sobrevive a essa pergunta é princípio. O que não sobrevive era só costume.</p>`},
+  "m-restructure":{
+    add:`<p>Pólya's advice: if you can't solve the problem, solve an easier one first. A special case, a smaller version, the problem drawn as a picture. The easy problem is usually a door into the hard one.</p>`,
+    add_pt:`<p>O conselho de Pólya: se não consegue resolver o problema, resolva primeiro um mais fácil. Um caso particular, uma versão menor, o problema desenhado. O problema fácil costuma ser a porta para o difícil.</p>`},
+  "l-tolstoy-families":{
+    add:`<p>Anna Karenina proves it twice. Anna and Vronsky burn through every rule and end in ruin. Levin and Kitty, quieter and duller on the page, stumble through doubt into faith and a field at harvest. The happy ending is the less dramatic one. That is the point.</p>`,
+    add_pt:`<p>Anna Kariênina prova isso duas vezes. Anna e Vronsky queimam todas as regras e terminam em ruína. Liévin e Kitty, mais quietos e menos dramáticos na página, tropeçam da dúvida até a fé e um campo na colheita. O final feliz é o menos dramático. É exatamente esse o ponto.</p>`},
+  "l-dante-selva-oscura":{
+    add:`<p>The way up the mountain is blocked by three beasts. The only way out is down — through Hell, then Purgatory, then into the light. Every honest conversion follows the same map: first you see what you are, then you are changed.</p>`,
+    add_pt:`<p>O caminho morro acima está bloqueado por três feras. A única saída é para baixo — pelo Inferno, depois o Purgatório, depois a luz. Toda conversão honesta segue o mesmo mapa: primeiro você vê o que é, depois é transformado.</p>`},
+  "l-oconnor-grace":{
+    fix:[["The Misfit shoots the grandmother before she can say anything true. Then she says it.","At gunpoint, the grandmother finally reaches out to the Misfit and says, “Why you're one of my babies.” He shoots her. She dies smiling."],
+         ["O Fora-da-Lei atira na avó antes que ela diga qualquer coisa verdadeira. Então ela diz.","Sob a mira da arma, a avó finalmente estende a mão ao Desajustado e diz: “Você é um dos meus filhos.” Ele atira. Ela morre sorrindo."]],
+    add:`<p>“She would of been a good woman,” the Misfit says, “if it had been somebody there to shoot her every minute of her life.” The most theological line in American fiction.</p>`,
+    add_pt:`<p>“Ela teria sido uma boa mulher”, diz o Desajustado, “se tivesse alguém para atirar nela a cada minuto da vida.” A frase mais teológica da ficção americana.</p>`},
+  "l-dostoevsky-zosima":{
+    add:`<p>Then he gives her the only cure: love the person in front of you, today, in small things, and stop lying to yourself. Do that, and the doubt about God begins to fade on its own.</p>`,
+    add_pt:`<p>Então ele dá o único remédio: ame a pessoa à sua frente, hoje, nas coisas pequenas, e pare de mentir para si mesma. Faça isso, e a dúvida sobre Deus começa a sumir sozinha.</p>`},
+  "a-restless-heart-aim":{
+    add:`<p>That is how serious arguments actually work. No one is forced to believe. But the one who refuses has to say out loud what he is giving up — and the honest man usually discovers it costs too much.</p>`,
+    add_pt:`<p>É assim que os argumentos sérios realmente funcionam. Ninguém é forçado a crer. Mas quem recusa precisa dizer em voz alta do que está abrindo mão — e o homem honesto geralmente descobre que custa caro demais.</p>`},
+  "scruton-wager":{
+    add:`<p>His proof was a life. He bought a farm, played the organ in his village church, and wrote that beauty is the place where the transcendent shows itself in ordinary things.</p>`,
+    add_pt:`<p>Uma cultura que para de fazer coisas belas para de acreditar que merece existir. Scruton provou isso com a própria vida: comprou uma fazenda, tocava órgão na igreja da aldeia e escreveu que a beleza é o lugar onde o transcendente aparece nas coisas comuns.</p>`},
+  "p-bruckner-7":{
+    add:`<p>He was a village organist who knelt to pray when the Angelus rang, even in the middle of teaching. He dedicated his last symphony “to the beloved God.”</p>`,
+    add_pt:`<p>Ele era um organista de aldeia que se ajoelhava para rezar quando tocava o Ângelus, mesmo no meio de uma aula. Dedicou sua última sinfonia “ao amado Deus”.</p>`},
+  "p-giotto-lamentation":{
+    add:`<p>Look at the two figures seated with their backs to us in the foreground. We cannot see their faces. Giotto puts us right behind them, as if we had arrived late and are now part of the mourning.</p>`,
+    add_pt:`<p>Repare nas duas figuras sentadas de costas para nós em primeiro plano. Não vemos seus rostos. Giotto nos coloca logo atrás delas, como se tivéssemos chegado atrasados e agora fizéssemos parte do luto.</p>`},
+  "rule-72":{
+    add_pt:`<p>A lição real não é aritmética, é temperamento. A última dobra cria mais riqueza que todas as anteriores somadas, e só chega para quem não fez nada precipitado por quarenta anos. Juros compostos pagam paciência, e só paciência.</p>`},
+  "capital-mistake":{
+    add:`<p>Doyle wrote it in 1891. It still describes half of what goes wrong in science, journalism and management.</p>`,
+    add_pt:`<p>A disciplina é <em>se pegar teorizando</em>, dizer a hipótese em voz alta e procurar de propósito a evidência que a derrubaria.</p>`},
+  "john-prologue":{
+    add:`<p>Eight Latin words answer philosophy's oldest question. What was there in the beginning? Not matter, not chance. Logos: reason, meaning, something that can be spoken. A world that begins in reason can be studied by reason. Modern science is a late child of this verse.</p>`},
+  "grace-perfects-nature":{
+    add:`<p>This is why the Church kept everything worth keeping: Greek philosophy, Roman law, Hebrew poetry, the craftsman's skill, the love of home. Grace does not erase them. It finishes them.</p>`},
+};
+FOLIOS.forEach(f=>{
+  const e = EXPAND[f.slug]; if(!e) return;
+  (e.fix||[]).forEach(([a,b])=>{
+    if(f.body && f.body.includes(a)) f.body = f.body.replace(a,b);
+    if(f.body_pt && f.body_pt.includes(a)) f.body_pt = f.body_pt.replace(a,b);
+  });
+  if(e.add && typeof f.body === "string") f.body += e.add;
+  if(e.add_pt && typeof f.body_pt === "string") f.body_pt += e.add_pt;
+});
 
 if (typeof module !== "undefined") module.exports = {FAC, FOLIOS, AXIOM_POOL, IMG, YT};
