@@ -697,6 +697,15 @@ function slideHTML(folio){
       <img src="${thumbUrl}" loading="lazy" alt="" onerror="this.src='https://i.ytimg.com/vi/${folio.ytId}/hqdefault.jpg'">
       <a class="yt-fallback" href="https://youtube.com/${folio.ytShort?'shorts/':'watch?v='}${folio.ytId}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Watch on YouTube ↗</a>
     </div>`;
+  } else if(folio.igId){
+    // v13.23 — Instagram Reel. Placeholder only; igMount() swaps in the real
+    // embed iframe when the slide scrolls into view (IG's own embed shows the
+    // reel's poster + play button, so it doubles as the thumbnail — one tap
+    // to play, same as a Short). igUnmount() removes it on scroll-off, which
+    // is the only reliable way to stop IG audio (no pause API like YouTube).
+    fig = `<div class="lite-ig" data-ig="${esc(folio.igId)}" role="button" aria-label="Play reel">
+      <div class="ig-ph"><span class="ig-glyph"></span><span class="ig-user">@${esc(folio.igUser||"")}</span><span class="ig-load">Instagram</span></div>
+    </div>`;
   }
 
   const bodyHTML = L(folio, "body") || "";
@@ -755,7 +764,9 @@ function slideHTML(folio){
 
   const sTopHTML = `<div class="s-top"><span class="s-fac">${esc(facName(folio.f))}</span><span class="s-typ">${esc(typLabel)}${folio.rare?" · gold leaf":""}</span></div>`;
   const titleHTML = `<h2>${esc(L(folio,"title"))}</h2>`;
-  const srcHTML   = `<div class="s-src">— ${esc(L(folio,"src")||"")}</div>`;
+  const srcHTML   = folio.igId
+    ? `<div class="s-src">— ${esc(L(folio,"src")||"")} · <a class="ig-open" href="https://www.instagram.com/reel/${esc(folio.igId)}/" target="_blank" rel="noopener" onclick="event.stopPropagation()">open ↗</a></div>`
+    : `<div class="s-src">— ${esc(L(folio,"src")||"")}</div>`;
 
   const pagerHTML = pages.map((pageBody, i)=>{
     const isFirst = i === 0;
@@ -775,7 +786,7 @@ function slideHTML(folio){
     ? `<div class="page-dots">${pages.map((_,i)=>`<span class="${i===0?'on':''}" data-p="${i}"></span>`).join("")}</div>`
     : "";
 
-  return `<section class="slide ${density}${gold}" data-slug="${folio.slug}" data-type="${folio.type}" data-fac="${folio.f}" data-pages="${pages.length}">
+  return `<section class="slide ${density}${gold}${folio.igId?" ig-slide":""}" data-slug="${folio.slug}" data-type="${folio.type}" data-fac="${folio.f}" data-pages="${pages.length}">
     <div class="pager">${pagerHTML}</div>
     ${dotsHTML}
     ${railHTML(folio.slug, folio)}
@@ -915,7 +926,7 @@ let lastTap = 0, lastKey = null, tapStartX = 0, tapStartY = 0;
 function handleTap(e){
   const slide = e.target.closest(".slide");
   if(!slide || slide.dataset.type === "ax") return;
-  if(e.target.closest("button, .lite-yt, .poll-opt, .q-opt, .ls-item, .lm-item, .lv-opt, .la-opt, .lf-opt, .rb.vox, .rb.amb")) return;
+  if(e.target.closest("button, .lite-yt, .lite-ig, .ig-open, .poll-opt, .q-opt, .ls-item, .lm-item, .lv-opt, .la-opt, .lf-opt, .rb.vox, .rb.amb")) return;
   const now = Date.now();
   if(now - lastTap < 320 && lastKey === slide.dataset.slug){
     toggleSave(slide.dataset.slug, true);
@@ -1028,6 +1039,96 @@ function pauseSlideVideos(slide){
     try{ f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*'); }catch(e){}
   });
 }
+
+// ============== INSTAGRAM REELS (v13.23) ==============
+// The embed page (instagram.com/reel/<id>/embed/) is a white card:
+//   [header: avatar + @handle ~54px] [video 9:16] [footer: likes/comments]
+// We size a clipping box that shows header + video only, and cut the footer,
+// so the reel reads like a Short. IG refuses to lay out below ~326px wide, so
+// on short screens we render at 326 and CSS-scale the whole iframe down
+// (taps still map correctly through transforms).
+const IG_HEAD = 54;     // px — IG embed header height (tune here if it shows a sliver)
+const IG_MINW = 326;    // px — IG's minimum embed width
+const IG_MAXW = 400;    // px — don't let it get huge on desktop
+function igSize(el){
+  const f = el.querySelector("iframe");
+  const page = el.closest(".page") || el.parentElement;
+  const padW = page ? page.clientWidth - 8 : window.innerWidth - 44;
+  const maxW = Math.min(padW, IG_MAXW);
+  // Free vertical space = slide height − what sits above the box (top bar,
+  // wing label, title) − room for the one-line caption + source below.
+  const slide = el.closest(".slide");
+  let availH = window.innerHeight * 0.74;
+  if(slide){
+    const above = el.getBoundingClientRect().top - slide.getBoundingClientRect().top;
+    if(above > 0 && above < slide.clientHeight) availH = slide.clientHeight - above - 112;
+  }
+  availH = Math.max(300, availH);
+  // Solve for display width W so that (header + 9:16 video) fits availH.
+  let W = (availH - IG_HEAD) * 9 / 16;
+  if(W < IG_MINW) W = availH / (IG_HEAD / IG_MINW + 16 / 9);
+  W = Math.floor(Math.min(W, maxW));
+  const R = Math.max(W, IG_MINW);          // render width inside the iframe
+  const s = W / R;                         // scale factor (<=1)
+  const visH = Math.round((IG_HEAD + R * 16 / 9) * s);
+  el.style.width = W + "px";
+  el.style.height = visH + "px";
+  if(f){
+    const fullH = +f.dataset.h || Math.round(IG_HEAD + R * 16 / 9 + 320);
+    f.style.width = R + "px";
+    f.style.height = fullH + "px";
+    f.style.transform = s < 1 ? `scale(${s})` : "";
+  }
+}
+function igMount(el){
+  if(!el || !el.dataset.ig) return;
+  if(el.querySelector("iframe")) return;           // already mounted — never wipe on re-tap
+  const id = el.dataset.ig;
+  const f = document.createElement("iframe");
+  f.src = `https://www.instagram.com/reel/${encodeURIComponent(id)}/embed/`;
+  f.title = "Instagram reel";
+  f.setAttribute("frameborder", "0");
+  f.setAttribute("scrolling", "no");
+  f.setAttribute("allowtransparency", "true");
+  f.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen");
+  f.setAttribute("allowfullscreen", "");
+  f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  f.addEventListener("load", ()=> el.classList.add("ig-ready"));
+  el.appendChild(f);
+  igSize(el);
+}
+function igUnmount(slide){
+  if(!slide) return;
+  slide.querySelectorAll(".lite-ig iframe").forEach(f=>{
+    const box = f.parentElement;
+    try{ f.src = "about:blank"; }catch(e){}
+    f.remove();
+    if(box) box.classList.remove("ig-ready");
+  });
+}
+// IG's embed page posts {type:"MEASURE", details:{height}} to its parent.
+// Use it so the iframe is exactly as tall as its content (no inner scroll).
+window.addEventListener("message", e=>{
+  let host = "";
+  try{ host = new URL(e.origin).hostname; }catch(_){ return; }
+  if(!/(^|\.)instagram\.com$/.test(host)) return;
+  let d = e.data;
+  if(typeof d === "string"){ try{ d = JSON.parse(d); }catch(_){ return; } }
+  if(!d || d.type !== "MEASURE" || !d.details) return;
+  const h = Math.round(+d.details.height);
+  if(!h || h < 200) return;
+  document.querySelectorAll(".lite-ig iframe").forEach(f=>{
+    if(f.contentWindow === e.source){
+      f.dataset.h = h;
+      igSize(f.parentElement);
+    }
+  });
+});
+let _igRT = null;
+window.addEventListener("resize", ()=>{
+  clearTimeout(_igRT);
+  _igRT = setTimeout(()=> document.querySelectorAll(".lite-ig").forEach(igSize), 150);
+});
 
 // ============== PERSIST TO SUPABASE ==============
 let persistT = null;
@@ -1690,10 +1791,15 @@ async function init(){
         }
         // Rail auto-fade: show on entry, fade after idle.
         wakeRail(en.target);
+        // v13.23 — load the Instagram embed only while its slide is on screen.
+        const ig = en.target.querySelector(".lite-ig");
+        if(ig) igMount(ig);
       } else if(en.intersectionRatio < 0.2){
         sleepRail(en.target);
         // v13.8 — pause any YouTube video in this slide so sound doesn't bleed.
         pauseSlideVideos(en.target);
+        // v13.23 — Instagram has no pause API: tear the iframe down instead.
+        igUnmount(en.target);
       }
     });
   }, { threshold:[0, 0.2, 0.3, 0.55, 0.9] });
@@ -1777,6 +1883,8 @@ async function init(){
     // YouTube upgrade
     const yt = e.target.closest(".lite-yt");
     if(yt){ upgradeYT(yt); return; }
+    const igb = e.target.closest(".lite-ig");
+    if(igb){ igMount(igb); return; }
     // Double-tap
     handleTap(e);
   });
