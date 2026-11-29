@@ -331,6 +331,45 @@ body.chrome-shown #topbar{transform:translateY(0);opacity:1;pointer-events:auto}
    just to pause. :has() is supported in all modern browsers (Safari 15.4+). */
 .lite-yt:has(iframe)::before,
 .lite-yt:has(iframe)::after{display:none}
+/* ============ INSTAGRAM REELS (v13.23) ============
+   JS (igSize) sets exact width/height; these are only fallbacks. The box clips
+   IG's footer (likes/comments) so the reel reads like a Short. */
+.lite-ig{
+  position:relative;margin:0 auto 16px auto;overflow:hidden;cursor:pointer;
+  width:min(100%,340px);aspect-ratio:9/17;max-height:76dvh;
+  background:#000;border-radius:14px;
+  box-shadow:0 2px 24px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06);
+}
+.lite-ig iframe{
+  position:absolute;top:0;left:0;border:0;z-index:3;
+  transform-origin:0 0;background:transparent;
+}
+.lite-ig.ig-ready iframe{background:#fff}
+.lite-ig{flex-shrink:0}
+/* Compact text around reels so the video gets the screen. */
+.ig-slide h2{margin-bottom:10px}
+.ig-slide .s-body{font-size:clamp(1rem,3vw,1.12rem);margin-bottom:6px}
+.ig-slide .s-src{margin-top:6px}
+.ig-ph{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;z-index:1;
+  color:var(--cream,#f4ecd8);text-align:center;padding:20px;
+  background:
+    radial-gradient(120% 80% at 20% 110%, rgba(253,186,72,.35), transparent 60%),
+    radial-gradient(120% 90% at 90% -10%, rgba(131,58,180,.45), transparent 60%),
+    linear-gradient(160deg,#1a1033,#2a0f24 55%,#0f172a);
+}
+.ig-glyph{
+  width:64px;height:64px;border-radius:19px;border:3px solid currentColor;position:relative;opacity:.9;
+  animation:igPulse 1.6s ease-in-out infinite;
+}
+.ig-glyph::before{content:"";position:absolute;inset:15px;border:3px solid currentColor;border-radius:50%}
+.ig-glyph::after{content:"";position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:currentColor}
+.ig-user{font-family:"Cormorant Garamond",serif;font-size:1.15rem;letter-spacing:.04em;opacity:.9;word-break:break-all}
+.ig-load{font-variant:small-caps;letter-spacing:.2em;font-size:.72rem;opacity:.55}
+.lite-ig.ig-ready .ig-ph{display:none}
+@keyframes igPulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+.s-src .ig-open{color:inherit;opacity:.75;text-decoration:none;border-bottom:1px dotted currentColor}
 .yt-fallback{
   position:absolute;bottom:12px;left:12px;right:12px;
   background:rgba(15,23,42,.9);border:1px solid var(--pulse);color:var(--pulse);
